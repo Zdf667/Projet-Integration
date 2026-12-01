@@ -1,7 +1,7 @@
 # Lancé automatiquement au démarrage de la Pico.
 import asyncio
 
-from app import catalogue, config, dns, led, pompes, reseau, serveur
+from app import catalogue, config, dns, led, pompes, reseau, serveur, verre
 from app import interface_machine
 
 pompes.init()                       # relais coupés dès le départ
@@ -19,6 +19,8 @@ else:
 
 async def principal():
     asyncio.create_task(led.boucle())   # voyant d'état (US4.2)
+    if config.VERRE_ACTIF:
+        asyncio.create_task(verre.boucle())   # lecture de la cellule de charge (US6.2)
     asyncio.create_task(interface_machine.boucle())
     if reseau.info().get("mode") == "ap":
         asyncio.create_task(dns.lancer(ip))   # US perso : un nom pour la machine

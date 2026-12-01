@@ -38,7 +38,7 @@ DEPART_DECALE_S = 0.15              # délai entre le démarrage de deux pompes 
 FICHIER_HISTORIQUE = "historique.json"
 
 # --- Détection du verre : cellule de charge + HX711 (US6.2) -------------------------------
-VERRE_ACTIF = False                 # passer à True une fois la cellule de charge branchée et calibrée
+VERRE_ACTIF = True                  # passer à True une fois la cellule de charge branchée et calibrée
 PIN_HX711_DT = 6                    # GP6 -> DT du module HX711
 PIN_HX711_SCK = 7                   # GP7 -> SCK du module HX711
 VERRE_SEUIL_G = 20                  # poids minimal pour considérer qu'un verre est posé
@@ -46,7 +46,7 @@ FICHIER_VERRE = "verre.json"        # tare et facteur de calibration (réglés d
 
 # --- Ruban de LED d'état (US4.2) ----------------------------------------------------------
 PIN_LED = 15                        # GP15 -> résistance 330 ohms -> fil de données (DIN) du ruban
-LED_NB = 19                         # nombre de LED du ruban (WS2812 / NeoPixel, commandables une par une)
+LED_NB = 18                         # nombre de LED du ruban (WS2812 / NeoPixel, commandables une par une)
 LED_LUMINOSITE = 0.25               # 0 à 1 : limite le courant (19 LED blanches à fond = plus de 1,1 A)
 
 # --- Mode administrateur (US4.3) ----------------------------------------------------------

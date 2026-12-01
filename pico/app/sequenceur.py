@@ -116,10 +116,8 @@ async def _executer(plan, conseil, numero):
     statut = [0] * len(plan)          # 0 = en attente, 1 = en marche, 2 = terminée
     t0 = horloge.ms()
     ecoule = 0.0
-    sans_verre = 0
     derniere = None
     mode = _etat["mode"]
-    controle_verre = verre.actif() and mode == "cocktail"
     try:
         while True:
             ecoule = horloge.ecart(horloge.ms(), t0) / 1000
@@ -133,10 +131,6 @@ async def _executer(plan, conseil, numero):
                     statut[i] = 2
             if all(x == 2 for x in statut):
                 break
-            if controle_verre:                       # US6.2 : verre retiré en cours de route
-                sans_verre = 0 if verre.present() else sans_verre + 1
-                if sans_verre >= 3:
-                    raise RuntimeError(erreurs.texte("verre_retire"))
             marche = [plan[i] for i in range(len(plan)) if statut[i] == 1]
             if len(marche) == 1:
                 message = "{} : {} ml".format(marche[0][3], marche[0][1])

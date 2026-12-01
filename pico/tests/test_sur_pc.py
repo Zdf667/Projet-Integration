@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from app import admin, catalogue, config, conseil, ingredients, led, nettoyage, pages_admin, pompes, recettes, reseau  # noqa: E402
 from app import sequenceur, serveur  # noqa: E402
 from app import erreurs, historique, verre  # noqa: E402
+config.VERRE_ACTIF = False   # les tests simulent le capteur eux-mêmes ; la vraie valeur reste dans config.py
 
 # Petit jeu de recettes (le test ne dépend pas du vrai data/recettes.json)
 RECETTES = {
@@ -471,11 +472,16 @@ async def test_nouvelles_us(data):
     w = await requete("POST", "/servir", "id=0")
     verifie(w.code() == 303, "US6.2 : avec un verre, la préparation démarre")
     await asyncio.sleep(0.2)
-    verre.simuler(0)                                              # on retire le verre
+    verre.simuler(0)                                              # on retire le verre : le service continue
     await asyncio.sleep(0.9)
     e = sequenceur.etat()
-    verifie(e["etat"] == "erreur" and "verre a été retiré" in e["message"], "US6.2 : verre retiré en cours de route")
-    verifie(all(not pompes.est_allumee(n) for n in range(1, 5)), "US6.2 : pompes coupées")
+    verifie(e["etat"] != "erreur", "US6.2 : verre retiré en cours de route, le versage continue")
+    for _ in range(100):
+        if not sequenceur.occupe():
+            break
+        await asyncio.sleep(0.1)
+    e = sequenceur.etat()
+    verifie(e["etat"] != "erreur" and all(not pompes.est_allumee(n) for n in range(1, 5)), "US6.2 : service terminé jusqu'au bout, pompes coupées")
     sequenceur.acquitter()
     config.DEBITS_ML_S = RAPIDE
     verre.simuler(1000)

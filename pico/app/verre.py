@@ -9,7 +9,7 @@ import asyncio
 from app import config, erreurs, horloge, storage
 
 try:
-    from machine import Pin
+    from machine import Pin, disable_irq, enable_irq
 except ImportError:
     Pin = None
 
@@ -33,12 +33,18 @@ class Capteur:
 
     def lire(self):
         valeur = 0
-        for _ in range(24):
+        # Interruptions coupées pendant la lecture (~50 µs) : si SCK reste à 1 plus de 60 µs
+        # (Wi-Fi, écran...), le HX711 s'éteint et renvoie n'importe quoi.
+        irq = disable_irq()
+        try:
+            for _ in range(24):
+                self.sck.value(1)
+                self.sck.value(0)
+                valeur = (valeur << 1) | self.dt.value()
             self.sck.value(1)
             self.sck.value(0)
-            valeur = (valeur << 1) | self.dt.value()
-        self.sck.value(1)
-        self.sck.value(0)
+        finally:
+            enable_irq(irq)
         if valeur & 0x800000:
             valeur -= 1 << 24
         return valeur
