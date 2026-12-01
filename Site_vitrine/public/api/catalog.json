@@ -282,6 +282,24 @@
         {"ingredient": "Sirop de sucre", "ml": 20}
       ],
       "conseil": ["C'est la démo de la présentation"]
+    },
+    {
+      "nom": "cocktailMagique",
+      "ingredients": [
+        {"ingredient": "Eau plate", "ml": 160},
+        {"ingredient": "Jus de citron", "ml": 30},
+        {"ingredient": "Sirop de sucre", "ml": 20}
+      ],
+      "conseil": ["Ce cocktail n'existe pas"]
+    },
+    {
+      "nom": "cockatil molotov ",
+      "ingredients": [
+        {"ingredient": "Eau plate", "ml": 160},
+        {"ingredient": "Jus de citron", "ml": 30},
+        {"ingredient": "Sirop de sucre", "ml": 20}
+      ],
+      "conseil": ["Cocktail explosif"]
     }
   ]
 }
