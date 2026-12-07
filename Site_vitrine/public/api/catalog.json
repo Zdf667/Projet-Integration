@@ -2,25 +2,25 @@
   "version": 3,
   "ingredients": [
     "Vodka",
+    "Jus d'orange",
+    "Jus de cranberry",
+    "Jus de pamplemousse",
+    "Ginger ale",
+    "Jus de citron",
+    "Tonic",
     "Rhum",
+    "Cola",
+    "Jus d'ananas",
+    "Lait de coco",
+    "Grenadine",
+    "Sirop de sucre",
+    "Eau gazeuse",
     "Gin",
     "Tequila",
     "Triple sec",
-    "Jus d'orange",
-    "Jus d'ananas",
-    "Jus de cranberry",
-    "Jus de citron",
-    "Jus de pamplemousse",
-    "Jus de pomme",
-    "Cola",
     "Limonade",
-    "Tonic",
-    "Ginger ale",
-    "Eau gazeuse",
-    "Eau plate",
-    "Grenadine",
-    "Sirop de sucre",
-    "Lait de coco"
+    "Jus de pomme",
+    "Eau plate"
   ],
   "recettes": [
     {
@@ -652,26 +652,6 @@
       ],
       "conseil": [
         "Cocktail explosif"
-      ]
-    },
-    {
-      "nom": "Special Cyril",
-      "ingredients": [
-        {
-          "ingredient": "Tonic",
-          "ml": 50
-        },
-        {
-          "ingredient": "Eau gazeuse",
-          "ml": 150
-        },
-        {
-          "ingredient": "Jus de cranberry",
-          "ml": 50
-        }
-      ],
-      "conseil": [
-        "amour"
       ]
     }
   ]
