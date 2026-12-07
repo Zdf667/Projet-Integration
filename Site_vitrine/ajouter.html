@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneCocktail — Administration Sécurisée</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,600;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand-link">
+        <img src="./assets/logo.png" alt="Logo OneCocktail" class="brand-logo"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./logo.png';}else{this.style.display='none';}" />
+        <span class="brand-title">ONE <span>COCKTAIL</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="nav-btn">Accueil</a>
+        <a href="./catalogue.html" class="nav-btn">Catalogue</a>
+        <a href="./ajouter.html" class="nav-btn active">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div id="alert-box" class="alert-banner"></div>
+
+    <!-- ÉCRAN 1 : VERROUILLAGE PAR MOT DE PASSE -->
+    <section id="login-gate" class="form-card" style="max-width: 480px; margin: 40px auto;">
+      <span class="badge-pill">Accès restreint</span>
+      <h1 class="section-heading" style="margin-top: 8px;">Connexion Administration</h1>
+      <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 18px;">
+        Saisissez le mot de passe administrateur pour gérer les recettes du catalogue.
+      </p>
+      <form id="login-form">
+        <div class="field-group" style="margin-bottom: 16px;">
+          <label for="admin-pwd-input">Mot de passe</label>
+          <input type="password" id="admin-pwd-input" class="input-pop" placeholder="••••••••••••" required autofocus />
+        </div>
+        <button type="submit" class="btn-orange" style="width: 100%;">Déverrouiller l'accès</button>
+      </form>
+    </section>
+
+    <!-- ÉCRAN 2 : ESPACE ADMIN DÉVERROUILLÉ -->
+    <div id="admin-panel" style="display: none;">
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+        <span class="badge-status" style="background:#bbf7d0;">Session admin active</span>
+        <button type="button" id="btn-logout" class="btn-small">Verrouiller / Déconnexion</button>
+      </div>
+
+      <!-- 1. Formulaire Ajout / Édition -->
+      <section class="form-card" id="form-section">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h2 id="form-title" class="section-heading" style="margin-bottom:0;">1. Ajouter un nouveau cocktail</h2>
+          <button type="button" id="btn-cancel-edit" class="btn-small" style="display:none; background:#fee2e2;">Annuler la modification</button>
+        </div>
+
+        <form id="add-cocktail-form">
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="c-nom">Nom du cocktail *</label>
+              <input type="text" id="c-nom" class="input-pop" placeholder="Ex : Blue Lagoon" required />
+            </div>
+            <div class="field-group">
+              <label for="c-conseil">À ajouter / Conseils (séparés par des virgules)</label>
+              <input type="text" id="c-conseil" class="input-pop" placeholder="Ex : Glaçons, Rondelle de citron" />
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <label style="margin-bottom:0;">Ingrédients & Dosages (en ml) *</label>
+              <button type="button" id="btn-add-ing" class="btn-small">+ Ajouter un ingrédient</button>
+            </div>
+            <div id="ingredients-list"></div>
+            <datalist id="existing-ingredients"></datalist>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+            <button type="submit" id="btn-submit" class="btn-orange">Publier le cocktail sur le site</button>
+            <button type="button" id="btn-download-json" class="btn-small">Télécharger le JSON (secours)</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2. Gestion des cocktails existants -->
+      <section class="form-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <h2 class="section-heading" style="margin-bottom:0;">
+            2. Cocktails existants (<span id="admin-count">0</span>)
+          </h2>
+          <input type="text" id="admin-search" class="input-pop" style="max-width:280px;" placeholder="Filtrer par nom..." />
+        </div>
+        <div id="admin-recipes-list" class="admin-list"></div>
+      </section>
+
+      <!-- 3. Modification du mot de passe -->
+      <section class="form-card">
+        <h2 class="section-heading">3. Modifier le mot de passe administrateur</h2>
+        <form id="change-pwd-form">
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="old-pwd">Mot de passe actuel *</label>
+              <input type="password" id="old-pwd" class="input-pop" required />
+            </div>
+            <div class="field-group">
+              <label for="new-pwd">Nouveau mot de passe (min. 6 caractères) *</label>
+              <input type="password" id="new-pwd" class="input-pop" minlength="6" required />
+            </div>
+          </div>
+          <div class="field-group" style="margin-bottom: 16px; max-width: 420px;">
+            <label for="confirm-pwd">Confirmer le nouveau mot de passe *</label>
+            <input type="password" id="confirm-pwd" class="input-pop" minlength="6" required />
+          </div>
+          <button type="submit" id="btn-change-pwd" class="btn-blue">Mettre à jour le mot de passe</button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    OneCocktail — Espace Administration Sécurisé
+  </footer>
+
+  <script type="module" src="/src/ajouter.ts"></script>
+</body>
+</html>
