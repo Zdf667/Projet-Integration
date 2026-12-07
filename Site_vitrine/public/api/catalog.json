@@ -653,6 +653,22 @@
       "conseil": [
         "Cocktail explosif"
       ]
+    },
+    {
+      "nom": "Special Cyril",
+      "ingredients": [
+        {
+          "ingredient": "Triple sec",
+          "ml": 50
+        },
+        {
+          "ingredient": "Eau plate",
+          "ml": 150
+        }
+      ],
+      "conseil": [
+        "amour"
+      ]
     }
   ]
 }
