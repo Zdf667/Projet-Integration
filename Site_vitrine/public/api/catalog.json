@@ -20,7 +20,8 @@
     "Triple sec",
     "Limonade",
     "Jus de pomme",
-    "Eau plate"
+    "Eau plate",
+    "cola"
   ],
   "recettes": [
     {
@@ -689,6 +690,16 @@
       "conseil": [
         "Oranges"
       ]
+    },
+    {
+      "nom": "test12",
+      "ingredients": [
+        {
+          "ingredient": "cola",
+          "ml": 200
+        }
+      ],
+      "conseil": []
     }
   ]
 }
