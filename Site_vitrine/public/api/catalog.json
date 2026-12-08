@@ -669,6 +669,26 @@
       "conseil": [
         "amour"
       ]
+    },
+    {
+      "nom": "Cocktail Sprint 5",
+      "ingredients": [
+        {
+          "ingredient": "Jus de citron",
+          "ml": 20
+        },
+        {
+          "ingredient": "Cola",
+          "ml": 140
+        },
+        {
+          "ingredient": "Rhum",
+          "ml": 40
+        }
+      ],
+      "conseil": [
+        "Oranges"
+      ]
     }
   ]
 }
