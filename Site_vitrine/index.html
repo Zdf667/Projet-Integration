@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneCocktail — Le trésor ultime de vos soirées</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,600;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand-link">
+        <img src="./assets/logo.png" alt="Logo OneCocktail" class="brand-logo"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./logo.png';}else{this.style.display='none';}" />
+        <span class="brand-title">ONE <span>COCKTAIL</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="nav-btn active">Accueil</a>
+        <a href="./catalogue.html" class="nav-btn">Catalogue</a>
+        <a href="./ajouter.html" class="nav-btn">+ Ajouter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="hero-card">
+      <div>
+        <span class="badge-pill">Machine à Cocktails Connectée</span>
+        <h1 class="hero-title">
+          Vos cocktails préférés, servis avec une <span>précision au millilitre.</span>
+        </h1>
+        <p class="hero-desc">
+          Consultez l'ensemble des recettes disponibles sur notre distributeur automatique, vérifiez les dosages exacts et les ingrédients nécessaires pour vos soirées.
+        </p>
+        <a href="./catalogue.html" class="btn-orange">
+          Découvrir la carte (<span id="home-count">28</span> cocktails)
+        </a>
+      </div>
+      <div class="hero-visual">
+        <img src="./assets/logo.png" alt="OneCocktail Machine"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./logo.png';}else{this.style.display='none';}" />
+      </div>
+    </section>
+
+    <h2 class="section-heading">Pourquoi OneCocktail ?</h2>
+    <section class="features-grid">
+      <article class="pop-card">
+        <div class="pop-card-header">01 • DOSAGE AUTOMATISÉ</div>
+        <div class="pop-card-body">
+          <h3>Zéro gaspillage</h3>
+          <p>Chaque ingrédient est distribué avec exactitude selon la recette sélectionnée sur l'écran tactile ou l'application.</p>
+        </div>
+      </article>
+
+      <article class="pop-card">
+        <div class="pop-card-header">02 • CARTE VARIÉE</div>
+        <div class="pop-card-body">
+          <h3>Classiques & Créations</h3>
+          <p>Du Mojito au Sex on the Beach en passant par les créations sans alcool, explorez tous les mélanges disponibles.</p>
+        </div>
+      </article>
+
+      <article class="pop-card">
+        <div class="pop-card-header">03 • SYNCHRO PICO W</div>
+        <div class="pop-card-body">
+          <h3>Toujours à jour</h3>
+          <p>Les nouvelles recettes publiées sur ce site sont automatiquement téléchargées par la machine au démarrage.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    OneCocktail — Projet d'Intégration • Catalogue synchronisé
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

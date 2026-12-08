@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneCocktail — Catalogue des Cocktails</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,600;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand-link">
+        <img src="./assets/logo.png" alt="Logo OneCocktail" class="brand-logo"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./logo.png';}else{this.style.display='none';}" />
+        <span class="brand-title">ONE <span>COCKTAIL</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="nav-btn">Accueil</a>
+        <a href="./catalogue.html" class="nav-btn active">Catalogue</a>
+        <a href="./ajouter.html" class="nav-btn">+ Ajouter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="toolbar">
+      <input type="text" id="search-input" class="input-pop" placeholder="Rechercher un cocktail ou un ingrédient..." />
+      <select id="filter-ingredient" class="select-pop">
+        <option value="">Tous les ingrédients</option>
+      </select>
+      <button type="button" id="btn-reset" class="btn-orange">Réinitialiser</button>
+    </div>
+
+    <p class="count-info">
+      <span id="count-recettes">0</span> cocktail(s) affiché(s)
+    </p>
+
+    <section id="catalog-grid" class="catalog-grid"></section>
+  </main>
+
+  <footer class="site-footer">
+    OneCocktail — Catalogue synchronisé avec la machine
+  </footer>
+
+  <script type="module" src="/src/catalogue.ts"></script>
+</body>
+</html>

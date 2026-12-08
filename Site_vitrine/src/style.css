@@ -437,3 +437,167 @@ body {
   font-weight: 700;
   color: var(--ink-muted);
 }
+
+/* Formulaire ajouter.html */
+.form-card {
+  background: var(--card-bg);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0px var(--ink);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+@media (max-width: 680px) {
+  .form-grid-2 { grid-template-columns: 1fr; }
+}
+.field-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.ing-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.ing-row .input-pop { flex: 1; min-width: 0; }
+.ing-row .input-ml { width: 105px; flex: none; text-align: right; }
+.btn-small {
+  padding: 8px 14px;
+  background: var(--card-bg);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0px var(--ink);
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.btn-small:hover { background: var(--yellow); }
+.btn-del {
+  padding: 8px 12px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.btn-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  background: var(--blue);
+  color: #ffffff;
+  border: var(--border-w) solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hard);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.btn-blue:hover { background: var(--blue-hover); }
+.alert-banner {
+  padding: 14px 18px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0px var(--ink);
+  font-weight: 800;
+  font-size: 0.92rem;
+  margin-bottom: 20px;
+  display: none;
+}
+.alert-ok { background: #dcfce7; color: #14532d; }
+.alert-err { background: #fee2e2; color: #7f1d1d; }
+.token-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.badge-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--yellow);
+}
+
+/* Liste de gestion des cocktails dans ajouter.html */
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.admin-recipe-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-main);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0px var(--ink);
+}
+.admin-recipe-info {
+  flex: 1;
+  min-width: 220px;
+}
+.admin-recipe-title {
+  font-weight: 900;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.admin-recipe-sub {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.admin-recipe-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.btn-edit-row {
+  padding: 7px 14px;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0px var(--ink);
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.btn-edit-row:hover {
+  filter: brightness(0.95);
+}
+.btn-del-row {
+  padding: 7px 14px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0px var(--ink);
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.btn-del-row:hover {
+  background: #fecaca;
+}
