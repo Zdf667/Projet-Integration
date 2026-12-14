@@ -700,6 +700,16 @@
         }
       ],
       "conseil": []
+    },
+    {
+      "nom": "Cola",
+      "ingredients": [
+        {
+          "ingredient": "Cola",
+          "ml": 200
+        }
+      ],
+      "conseil": []
     }
   ]
 }
